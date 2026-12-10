@@ -6,7 +6,7 @@
   var selector = [
     ".section-head",
     ".manifesto-grid > div",
-    ".card",
+    ".svc-row",
     ".steps li",
     ".promise-row > div",
     ".towns li",
@@ -14,7 +14,8 @@
     ".faq details",
     ".phone-big",
     ".bezel",
-    ".band-quote"
+    ".band-inner",
+    ".factbar-inner > div"
   ].join(",");
 
   var targets = document.querySelectorAll(selector);
@@ -28,12 +29,12 @@
         io.unobserve(entry.target);
       });
     },
-    { rootMargin: "0px 0px -6% 0px", threshold: 0.05 }
+    { rootMargin: "0px 0px -5% 0px", threshold: 0.05 }
   );
 
   targets.forEach(function (el, i) {
     el.classList.add("will-reveal");
-    el.style.setProperty("--reveal-delay", Math.min(i % 5, 4) * 60 + "ms");
+    el.style.setProperty("--reveal-delay", Math.min(i % 5, 4) * 55 + "ms");
     io.observe(el);
   });
 })();
