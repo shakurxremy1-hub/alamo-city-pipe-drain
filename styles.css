@@ -610,7 +610,8 @@ details p { margin: 0; padding: 0 44px 20px 0; color: #38494E; font-size: .92rem
   align-items: start;
 }
 .phone-big {
-  display: inline-block; margin: 20px 0 8px;
+  display: inline-block; margin: 18px 0 6px;
+  padding-block: 6px;
   font-family: var(--serif);
   font-size: clamp(1.8rem, 4vw, 2.6rem);
   font-weight: 500; letter-spacing: -.03em; line-height: 1.1;
