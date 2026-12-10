@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /thank-you.html
+
+Sitemap: https://shakurxremy1-hub.github.io/hudson-valley-pipe-drain/sitemap.xml
