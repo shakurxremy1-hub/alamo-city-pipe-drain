@@ -94,7 +94,7 @@ h1 em, h2 em, .emergency h2 em {
 }
 .manifesto h2 em, .faq h2 em, .services h2 em { color: var(--copper); }
 
-p { margin: 0 0 .9em; }
+p { margin: 0 0 .9em; text-wrap: pretty; }
 p:last-child { margin-bottom: 0; }
 
 .kicker {
@@ -318,7 +318,7 @@ p:last-child { margin-bottom: 0; }
 .factbar-inner strong {
   display: block;
   font-family: var(--serif);
-  font-size: 1.25rem;
+  font-size: 1.32rem;
   font-weight: 500;
   letter-spacing: -.02em;
   color: var(--copper-2);
@@ -349,7 +349,7 @@ p:last-child { margin-bottom: 0; }
   align-items: center;
   padding-block: clamp(28px, 3.4vw, 40px);
 }
-.emergency h2 { font-size: clamp(1.25rem, 2.1vw, 1.7rem); color: #FFF; }
+.emergency h2 { font-size: clamp(1.35rem, 2.3vw, 1.85rem); color: #FFF; }
 .emergency h2 em { color: #FFE7D4; }
 .emergency .kicker { color: rgba(255, 247, 239, .7); margin-bottom: 10px; }
 
@@ -428,6 +428,7 @@ section[id] { scroll-margin-top: 96px; }
   transition: background-color .45s var(--ease), padding-left .45s var(--ease);
 }
 .svc-row:hover { background: #FFFDF8; padding-left: 14px; }
+.svc-row:focus-visible { outline-offset: -3px; }
 
 .svc-num {
   font-family: var(--serif);
@@ -751,6 +752,10 @@ details p { margin: 0; padding: 0 44px 20px 0; color: #38494E; font-size: .92rem
   .btn-call { padding: 8px 8px 8px 14px; font-size: .8rem; }
   .btn-call .btn-icon { width: 24px; height: 24px; }
   .hero-grid { padding-block: 30px 40px; }
+  .emergency-inner { padding-block: 26px; }
+  .emergency .kicker { margin-bottom: 8px; }
+  .shutoff { font-size: .88rem; gap: 12px; }
+  .band-inner { padding-block: 34px; }
   .hero-actions .btn { flex: 1 1 100%; justify-content: space-between; }
   .factbar-inner { grid-template-columns: 1fr; row-gap: 0; }
   .factbar-inner > div,
