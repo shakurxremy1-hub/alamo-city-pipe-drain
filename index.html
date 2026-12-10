@@ -392,7 +392,22 @@
         </ul>
       </div>
       <div class="bezel bezel-dark">
-        <form class="lead-form" action="thank-you.html" method="get">
+        <!--
+          FORM ENDPOINT — set data-endpoint and data-access-key below, nothing else.
+
+          Web3Forms (free, 250 submissions/mo, no account):
+            data-endpoint="https://api.web3forms.com/submit"
+            data-access-key="<the key emailed after entering your address at web3forms.com>"
+
+          Formspree (free, 50/mo): paste the form URL, leave the key empty:
+            data-endpoint="https://formspree.io/f/xxxxxxxx"
+            data-access-key=""
+
+          While data-endpoint is empty the form falls back to the static
+          thank-you page, so it never looks broken.
+        -->
+        <form class="lead-form" id="lead-form" action="thank-you.html" method="get"
+              data-endpoint="" data-access-key="">
           <div class="field">
             <label for="name">Name</label>
             <input id="name" name="name" type="text" autocomplete="name" required>
@@ -417,6 +432,9 @@
               <option value="not-sure">Not sure</option>
             </select>
           </div>
+          <!-- spam trap: real people never fill a hidden field -->
+          <input class="hp" type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="form-status" role="status" aria-live="polite"></p>
           <button class="btn btn-primary btn-block" type="submit">
             <span class="btn-label">Request a call back</span>
             <span class="btn-icon" aria-hidden="true">
@@ -450,5 +468,6 @@
 </a>
 
 <script src="app.js" defer></script>
+<script src="form.js" defer></script>
 </body>
 </html>
