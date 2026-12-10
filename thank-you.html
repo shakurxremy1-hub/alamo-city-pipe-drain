@@ -92,5 +92,13 @@
 </a>
 
 <script src="app.js" defer></script>
+<script>
+  /* The static form submits via GET, so the lead's name and phone land in the
+     address bar. Strip them once the page loads so they aren't kept in history,
+     shared in a link, or sent as a referrer. */
+  if (location.search) {
+    history.replaceState(null, "", location.pathname);
+  }
+</script>
 </body>
 </html>
