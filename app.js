@@ -1,11 +1,23 @@
-/* Scroll reveals. CSS-first: if this file fails to load, nothing is hidden. */
+/* Scroll reveals. Everything renders visible if this never runs. */
 (function () {
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduce || !("IntersectionObserver" in window)) return;
 
-  var targets = document.querySelectorAll(
-    ".section-head, .card, .steps li, .promises > div, .towns li, details, .lead-form, .phone-big, .area-inner > div"
-  );
+  var selector = [
+    ".section-head",
+    ".manifesto-grid > div",
+    ".card",
+    ".steps li",
+    ".promise-row > div",
+    ".towns li",
+    ".area-grid > div",
+    ".faq details",
+    ".phone-big",
+    ".bezel",
+    ".band-quote"
+  ].join(",");
+
+  var targets = document.querySelectorAll(selector);
   if (!targets.length) return;
 
   var io = new IntersectionObserver(
@@ -16,13 +28,12 @@
         io.unobserve(entry.target);
       });
     },
-    { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+    { rootMargin: "0px 0px -6% 0px", threshold: 0.05 }
   );
 
   targets.forEach(function (el, i) {
     el.classList.add("will-reveal");
-    // stagger within a group, capped so nothing waits long enough to feel broken
-    el.style.setProperty("--reveal-delay", Math.min(i % 6, 5) * 55 + "ms");
+    el.style.setProperty("--reveal-delay", Math.min(i % 5, 4) * 60 + "ms");
     io.observe(el);
   });
 })();
