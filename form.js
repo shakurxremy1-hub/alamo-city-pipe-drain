@@ -52,7 +52,7 @@
     var urgent = payload.urgency === "yes";
     var who = payload.name + (payload.town ? ", " + payload.town : "");
     payload.subject = (urgent ? "URGENT — water running — " : "New lead — ") + who;
-    payload.from_name = "Hudson Valley Pipe & Drain website";
+    payload.from_name = "Alamo City Pipe & Drain website";
 
     var accessKey = (form.dataset.accessKey || "").trim();
     if (accessKey) payload.access_key = accessKey;
@@ -83,7 +83,7 @@
       })
       .catch(function () {
         busy(false);
-        say("That didn't send. Call us on (646) 477-9687 and we'll take it down now.", "error");
+        say("That didn't send. Call us on (210) 642-9131 and we'll take it down now.", "error");
       })
       .finally(function () { clearTimeout(timer); });
   });
